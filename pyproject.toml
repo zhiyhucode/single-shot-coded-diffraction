@@ -1,0 +1,47 @@
+[project]
+name = "single-shot-coded-diffraction"
+version = "1.0.0"
+description = "Code for Single-Shot Coded Diffraction Phase Retrieval"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "deepinv",
+    "h5py>=3.12",
+    "matplotlib>=3.10",
+    "numpy==2.5.2",
+    "ptwt==1.0.1",
+    "pywavelets==1.9.0",
+    "scikit-image>=0.25",
+    "scipy==1.18.0",
+    "tifffile>=2026.11.26",
+]
+
+[dependency-groups]
+cu124 = ["torch==2.6.0", "torchvision==0.21.0"]
+cu130 = ["torch==2.14.0", "torchvision==0.29.0"]
+
+[tool.uv]
+package = false
+default-groups = ["cu124"]
+conflicts = [[{ group = "cu124" }, { group = "cu130" }]]
+
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+deepinv = { git = "https://github.com/deepinv/deepinv.git", rev = "e2fa9197e9648b0fa839b6603b12f5b6e4de3911" }
+torch = [
+    { index = "pytorch-cu124", group = "cu124", marker = "sys_platform == 'linux'" },
+    { index = "pytorch-cu130", group = "cu130", marker = "sys_platform == 'linux'" },
+]
+torchvision = [
+    { index = "pytorch-cu124", group = "cu124", marker = "sys_platform == 'linux'" },
+    { index = "pytorch-cu130", group = "cu130", marker = "sys_platform == 'linux'" },
+]
